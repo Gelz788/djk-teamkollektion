@@ -497,7 +497,7 @@ function renderCart(){
     <div class="sum"><span>Summe${t.open?" (ohne Artikel mit „Preis folgt“)":""}</span><strong>${eur(t.sum)}</strong></div>
     <div class="form">
       <label>Name des Bestellers<input data-b="name" autocomplete="name" maxlength="80" value="${esc(buyer.name)}"></label>
-      <label>Mannschaft / Spieler<input data-b="team" maxlength="80" value="${esc(buyer.team)}"></label>
+      <label>Mannschaft / Abteilung<input data-b="team" maxlength="80" value="${esc(buyer.team)}"></label>
       <label>E-Mail oder Telefon für Rückfragen<input data-b="contact" maxlength="120" value="${esc(buyer.contact)}"></label>
       <label>Anmerkung<textarea data-b="note" rows="2" maxlength="1000">${esc(buyer.note)}</textarea></label>
       <label class="hp" aria-hidden="true">Website<input id="hp" tabindex="-1" autocomplete="off"></label>
