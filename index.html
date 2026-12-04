@@ -323,7 +323,7 @@ function refresh(card){
     on.textContent = s.need.includes("name") ? s.name : "";
     if(r.nr != null) onr.style.top = r.nr + "%";
     // Name immer unter der Nummer; ohne Nummer rückt er an deren Stelle
-    on.style.top = (onr.textContent ? (r.name ?? 60) : (r.nr ?? 30) + 4) + "%";
+    on.style.top = (r.name ?? 60) + "%";   // Name immer unten, auch ohne Nummer
     on.style.fontSize = "";
     const maxW = bo.clientWidth * (r.breite || 34) / 100;   // Name darf höchstens so breit wie der Rücken werden
     if(on.textContent && maxW > 0 && on.offsetWidth > maxW) on.style.fontSize = (6.5 * maxW / on.offsetWidth).toFixed(2) + "cqw";
