@@ -169,6 +169,7 @@ body.cart-open .drawer{transform:none;visibility:visible}
     <strong style="margin-top:.6rem">Hinweis zur Lieferbarkeit</strong>
     Die Kempa-Linie Emotion 27 ist nur noch begrenzt lieferbar. Einzelne Artikel, Größen oder Farben können ausverkauft sein. Ist etwas nicht mehr zu bekommen, meldet sich der Verein. 2027 bringt Kempa eine neue Kollektion heraus.
     <span class="sammel"><strong>Sammelbestellung:</strong> Bestellungen werden gesammelt und einmal im Quartal gemeinsam bei Kempa bestellt, damit keine Mindermengenzuschläge anfallen. Bis zur Lieferung kann es deshalb etwas dauern.</span>
+    <span class="sammel"><strong>Bezahlung:</strong> Bezahlt wird bei der Übergabe der Ware.</span>
   </aside>
   <div class="bar">
     <p id="count"></p>
@@ -187,7 +188,7 @@ body.cart-open .drawer{transform:none;visibility:visible}
     <span><strong>Hersteller:</strong> Kempa, Linie Emotion 27 (nur noch begrenzt lieferbar, neue Kollektion 2027) · Farbe Schwarz/Weiß · Veredelung in Weiß</span>
     <span><strong>Preise:</strong> laut Preisübersicht, Stand 11/2026. Spielername und große Nummer sind Aufpreise auf die Grundveredelung mit Logo und Vereinsname. Kindergrößen zum Kinderpreis, Erwachsenengrößen zum Erwachsenenpreis.</span>
     <span><strong>Größen:</strong> laut Kempa-Teamkatalog 2027 und kempa-sports.com; Größen der Trainingshose vorläufig. </span>
-    <span><strong>Ablauf:</strong> Bestellungen werden gesammelt und quartalsweise gemeinsam bestellt, um Mindermengen zu vermeiden.</span>
+    <span><strong>Ablauf:</strong> Bestellungen werden gesammelt und quartalsweise gemeinsam bestellt, um Mindermengen zu vermeiden. Bezahlt wird bei der Übergabe.</span>
     <span><strong>Datenschutz:</strong> Name, Mannschaft und Kontakt werden nur zur Bearbeitung der Bestellung per E-Mail an den Verein geschickt und nicht auf dieser Seite gespeichert. Der Warenkorb bleibt bis zum Absenden nur in deinem Browser.</span>
   </footer>
 </main>
@@ -501,7 +502,7 @@ function renderCart(){
       <label>Anmerkung<textarea data-b="note" rows="2" maxlength="1000">${esc(buyer.note)}</textarea></label>
       <label class="hp" aria-hidden="true">Website<input id="hp" tabindex="-1" autocomplete="off"></label>
       <button class="send" type="button" id="send"${sending?" disabled":""}>${sending?"Wird gesendet …":"Bestellung senden"}</button>
-      <p class="note">Die Bestellung geht an ${ORDER_TO}. Bezahlung und Ausgabe regelt der Verein. Bestellungen werden gesammelt und einmal im Quartal abgearbeitet. Emotion 27 ist nur noch begrenzt lieferbar; fehlt etwas, meldet sich der Verein.</p>
+      <p class="note">Die Bestellung geht an ${ORDER_TO}. Bezahlt wird bei der Übergabe. Bestellungen werden gesammelt und einmal im Quartal abgearbeitet. Emotion 27 ist nur noch begrenzt lieferbar; fehlt etwas, meldet sich der Verein.</p>
     </div>
     <div id="result">${result}</div>`;
 }
@@ -536,7 +537,7 @@ dbody.addEventListener("click", async e => {
   cart = []; saveCart();
   buyer.note = "";
   result = `<div class="msg ok" role="status"><strong>Danke, deine Bestellung ist angekommen.</strong>
-    <span>Sie wurde an ${ORDER_TO} geschickt. Der Verein meldet sich wegen Bezahlung und Ausgabe.</span>
+    <span>Sie wurde an ${ORDER_TO} geschickt. Bezahlt wird bei der Übergabe; der Verein meldet sich, wenn die Ware da ist.</span>
     ${data.text ? `<details><summary>Bestellung ansehen</summary><pre>${esc(data.text)}</pre></details>` : ""}</div>`;
   renderCart();
 });
